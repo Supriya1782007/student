@@ -7,7 +7,12 @@ def calculate_result(name, marks):
     else:
         result = "Fail"
 
-    return total, percentage, result
+    if percentage > 60 and result == "Pass":
+        eligibility = "Eligible"
+    else:
+        eligibility = "Ineligible"
+
+    return total, percentage, result, eligibility
 
 
 if __name__ == "__main__":
@@ -18,9 +23,10 @@ if __name__ == "__main__":
         mark = float(input(f"Enter marks for subject {i+1}: "))
         marks.append(mark)
 
-    total, percentage, result = calculate_result(name, marks)
+    total, percentage, result, eligibility = calculate_result(name, marks)
 
     print("\nStudent Name:", name)
     print("Total Marks:", total, "/ 500")
     print("Percentage:", percentage, "%")
     print("Result:", result)
+    print("Eligibility:", eligibility)
